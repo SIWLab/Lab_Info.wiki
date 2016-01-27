@@ -1,0 +1,22 @@
+# Content
+____
+
+### Computing
+
+- Using the servers: grandiflora and capsicum info
+- Git resources: How to use git & GitHub
+- Code styleguides: Make sure your code is easy to read and understand
+
+### Lab Protocols
+
+- Wetlab protocols: Probably don't drink 90% ethanol
+
+### Facilities Information and Contacts
+
+- ESC
+- Greenhouses
+- Lab
+- Department
+
+### [Where's Stephen?](https://calendar.google.com/calendar/embed?src=ucdavis.edu_hdi1vq47m2i7dubbrcr0sn58uo%40group.calendar.google.com&ctz=America/Toronto)
+
