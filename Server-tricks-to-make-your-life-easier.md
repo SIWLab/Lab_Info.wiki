@@ -1,7 +1,6 @@
 There's a lot to keep track of with 3 servers, multiple software packages, multiple projects, multiple species, etc.
 But there's a few things you can do to make dealing with everything a bit easier.
 
-## Server tricks
 There's a few things you can do to make using the servers easier.
 
 ### ~/.ssh/config
