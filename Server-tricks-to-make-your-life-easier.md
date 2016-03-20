@@ -76,7 +76,15 @@ You'll probably have to install some specialized software on one or more servers
 ```
 make --prefix=path-to-install-in install
 ```
-instead of just running `make install`.  You can then call this program from any directory if you add the `PATH` to your `.bash_profile`
+instead of just running `make install`.  For some programs like vcftools, you may have to run 
+
+```
+./configure -C path-to-install
+make
+make install
+```
+instead.
+You can then call this program from any directory if you add the `PATH` to your `.bash_profile`
 ```
 cd
 nano .bash_profile
