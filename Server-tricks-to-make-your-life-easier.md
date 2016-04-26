@@ -79,7 +79,7 @@ make --prefix=path-to-install-in install
 instead of just running `make install`.  For some programs like vcftools, you may have to run 
 
 ```
-./configure -C path-to-install
+./configure --prefix=path-to-install
 make
 make install
 ```
