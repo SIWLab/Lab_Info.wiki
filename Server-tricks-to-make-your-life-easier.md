@@ -105,6 +105,9 @@ replacing `<EXECUTABLE>` with your desired alias name (I recommend using the nam
 
 _WARNING: I haven't been able to get my aliases to work when used within a bash script, so I'd suggest just using the path in your scripts._
 
+### Installing python and python packages locally
+Sometimes it's better to have your own version of python if you're going to be using a specific version or using a lot of packages not already installed on the server. The easiest way to do this is to use [Anaconda](https://www.continuum.io/why-anaconda). This is a distribution of python that already includes a ton of useful science/maths packages and is incredibly easy to install and update. Just run the anaconda shell script and follow the instructions to install locally.
+
 ### Using top to monitor your jobs
 You can check on any jobs you're running using `top`. This will pull up an updating list of jobs, memory they're using, CPU they're using, how long they've been running, etc. This looks like
 ```
