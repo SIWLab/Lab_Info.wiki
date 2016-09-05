@@ -1,7 +1,6 @@
-There's a lot to keep track of with 3 servers, multiple software packages, multiple projects, multiple species, etc.
+There's a lot to keep track of with 4 (or 5) servers, multiple software packages, multiple projects, multiple species, etc.
 But there's a few things you can do to make dealing with everything a bit easier.
 
-There's a few things you can do to make using the servers easier.
 
 ### ~/.ssh/config
 To log into each server, you need to either type out the whole server address and specify the port every time (don't do this), or you can go through your history to copy your last login.
