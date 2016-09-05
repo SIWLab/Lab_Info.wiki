@@ -22,11 +22,23 @@ Host mustang
         HostName mustang.biol.mcgill.ca
         Port 26
         User username
+Host ohta
+	HostName ohta.eeb.utoronto.ca
+	User username
+Host gustave
+	HostName gustave.eeb.utoronto.ca
+	User username
 ```
-replacing `username` with the username you were given for each (should correspond to your utor email.
+replacing `username` with the username you were given for each (should correspond to your utor email).
 Remember to run `source ~/.ssh/config` every time you edit this file so the system will update.
 
-Then to connect to a server, run `ssh host` and type your password when prompted, replacing `host` with your desired host e.g. `ssh grandiflora`.
+Then to connect to a server, run `ssh host` and type your password when prompted, replacing `host` with your desired host e.g.:
+
+```
+esc3025-kent-wright:~ tvk$ ssh capsicum
+Saving password to keychain failed
+tyler.kent@capsicum.eeb.utoronto.ca's password:
+```
 
 _Note: On OSX, when you run `ssh host`, a window pops up asking to add your password to keychain, but if you enter it you'll either get an error message or it will just continue to pop up at every login. You can just press `return` when this window pops up and continue by entering your password on the command line. I haven't found a solution to this yet._
 
@@ -66,12 +78,20 @@ There are several suitable screens on:
 	10156.pts-6.mustang	(Detached)
 Type "screen [-d] -r [pid.]tty.host" to resume one of them.
 ```
-We can see that I have 5 `screen` sessions running, and I can re-attach to any of them by specifying the name at the end of my re-attach command.
+We can see that I have 5 `screen` sessions running, and I can re-attach to any of them by specifying the name at the end of my re-attach command:
 
-You can also kill screens that you're no longer using, you can re-attach to the screen and type `exit`.
+```
+screen -r 43972.pts-10.mustang
+```
+
+will reattach to this specific screen.
+
+You can also kill screens that you're no longer using by re-attaching to the screen and typing `exit`.
+It is good practice to reattach to screens in which you had a job running and exiting when you're done to avoid a buildup of screens running.
 
 ### Installing software locally & using PATH & alias
-You'll probably have to install some specialized software on one or more servers at some point, and you may run into permissions issues if the software you're installing normally installs into `/local/bin` (usually in C/C++ software that needs to be configure, made, and installed. You can install software to another folder by specifying 
+You'll probably have to install some specialized software on one or more servers at some point, and you may run into permissions issues if the software you're installing normally installs into `/local/bin` (usually in C/C++ software that needs to be configured, made, and installed. 
+You can install software to another folder by specifying 
 ```
 make --prefix=path-to-install-in install
 ```
@@ -88,15 +108,17 @@ You can then call this program from any directory if you add the `PATH` to your 
 cd
 nano .bash_profile
 ```
-If you don't have one, make the file. Add the `PATH` to this file like this
+If you don't have one, make the file (it should be in your home directory, but remember it is a hidden file so you won't see it with `ls`). 
+Add the `PATH` to this file like this:
 ```
 export PATH=<path-to-software-bin>:$PATH
 ```
-as an example, replacing `<path-to-software-bin>` with your path. Then save and run
+as an example, replacing `<path-to-software-bin>` with your path. Then save and run:
 ```
 source .bash_profile
 ```
-You can now call this program in any directory. If your software doesn't need to install, e.g. it is run with executables in its directory, you can still add the program to your `.bash_profile` with an alias, such as
+You can now call this program in any directory. 
+If your software doesn't need to install, e.g. it is run with executables in its directory, you can still add the program to your `.bash_profile` with an alias, such as
 ```
 alias <EXECUTABLE>="<path-to-executable>"
 ```
@@ -105,10 +127,15 @@ replacing `<EXECUTABLE>` with your desired alias name (I recommend using the nam
 _WARNING: I haven't been able to get my aliases to work when used within a bash script, so I'd suggest just using the path in your scripts._
 
 ### Installing python and python packages locally
-Sometimes it's better to have your own version of python if you're going to be using a specific version or using a lot of packages not already installed on the server. The easiest way to do this is to use [Anaconda](https://www.continuum.io/why-anaconda). This is a distribution of python that already includes a ton of useful science/maths packages and is incredibly easy to install and update. Just run the anaconda shell script and follow the instructions to install locally.
+Sometimes it's better to have your own version of python if you're going to be using a specific version or using a lot of packages not already installed on the server. 
+The easiest way to do this is to use [Anaconda](https://www.continuum.io/why-anaconda). 
+This is a distribution of python that already includes a ton of useful science/maths packages and is incredibly easy to install and update. 
+Just run the anaconda shell script and follow the instructions to install locally.
+The anaconda documentation also provides instructions for installing packages easily.
 
 ### Using top to monitor your jobs
-You can check on any jobs you're running using `top`. This will pull up an updating list of jobs, memory they're using, CPU they're using, how long they've been running, etc. This looks like
+You can check on any jobs you're running using `top`. 
+This will display an updating list of jobs, memory they're using, CPU they're using, how long they've been running, etc. This looks like
 ```
   PID USER      PR  NI    VIRT    RES    SHR S  %CPU %MEM     TIME+ COMMAND                                                                                                                                                      
 24802 aplatts   20   0    4572    820    440 R 100.0  0.0 344:36.93 gzip                                                                                                                                                         
@@ -136,7 +163,9 @@ instead, replacing `<username>` with your username on the server. This cleans up
 10157 tyler.k+  20   0  116536   3424   1788 S   0.0  0.0   0:00.11 bash                                                                                                                                                         
 34220 tyler.k+  20   0  133280   2252   1040 S   0.0  0.0   0:01.22 sshd 
 ```
-Now I only see the jobs that I'm running. To make things even easier, you probably don't want to remember to type out the option u and your username every time you want to check on a job. You can make an alias for this instead and save it in your `.bash_profile` (remember to source after you save). I use
+Now I only see the jobs that I'm running. 
+To make things even easier, you probably don't want to remember to type out the option u and your username every time you want to check on a job. 
+You can make an alias for this instead and save it in your `.bash_profile` (remember to source after you save). I use
 ```
 alias topu="top -u tyler.kent"
 ```
