@@ -71,8 +71,8 @@ drwxrwxr-x. 5 tyler.kent tyler.kent   81 Sep  4 16:35 ..
 ```
 This results file is taking up 34Gb of space on capsicum, even with all of the files gzipped.
 This brings up two points:
-__1. compress large files__
-__2. delete intermediate files__
+**1. compress large files  **
+**1. delete intermediate files**
 
 In the example above, I have all my files gzipped, but I still have hairs files, which are intermediate files from running hapCUT.
 **Don't keep intermediate files.**
@@ -83,9 +83,9 @@ In general, it is best practice to delete intermediates like the hairs files abo
 
 In terms of compression, you should keep large data and results files compressed using gzip.
 Typical culprits which should always be compressed unless being used are:
-*VCFs: never, ever unzip a vcf unless a program needs it to be unzipped
-*fasta/fastq
-*large results files
+* VCFs: never, ever unzip a vcf unless a program needs it to be unzipped
+* fasta/fastq
+* large results files
 
 Most programs will accept gzipped input files (sometimes with an additional option) and will provide an option for gzipping their output.
 If a program absolutely needs an unzipped version, you can unzip and rezip it in a pipeline such as:
