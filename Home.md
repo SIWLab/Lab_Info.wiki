@@ -3,7 +3,7 @@ ____
 
 ### Computing
 
-- Using the servers: grandiflora and capsicum info
+- Using the servers: grandiflora, capsicum, ohta, and gustave info
 - Git resources: How to use git & GitHub
 - Code styleguides: Make sure your code is easy to read and understand
 
