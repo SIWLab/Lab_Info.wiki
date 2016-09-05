@@ -71,8 +71,8 @@ drwxrwxr-x. 5 tyler.kent tyler.kent   81 Sep  4 16:35 ..
 ```
 This results file is taking up 34Gb of space on capsicum, even with all of the files gzipped.
 This brings up two points:
-**1. compress large files  **
-**1. delete intermediate files**
+1. **compress large files**  
+2. **delete intermediate files**
 
 In the example above, I have all my files gzipped, but I still have hairs files, which are intermediate files from running hapCUT.
 **Don't keep intermediate files.**
