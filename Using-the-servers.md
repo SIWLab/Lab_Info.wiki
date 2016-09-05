@@ -71,6 +71,7 @@ drwxrwxr-x. 5 tyler.kent tyler.kent   81 Sep  4 16:35 ..
 ```
 This results file is taking up 34Gb of space on capsicum, even with all of the files gzipped.
 This brings up two points:
+
 1. **compress large files**  
 2. **delete intermediate files**
 
