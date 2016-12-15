@@ -70,8 +70,8 @@ barracuda sampe -t 4 ~/RawData/Capsella_rubella_v1.0_combined.fasta ~/RawData/${
 samtools view -Sb ~/Alignments/${sample}.sam  >  ~/Alignments/${sample}.bam
 
 rm ~/Alignments/${sample}.sam
-gzip /storage/tyler.kent/${sample}.1.fq.gz &
-gzip /storage/tyler.kent/${sample}.2.fq.gz &
+gzip /storage/tyler.kent/${sample}.1.fq &
+gzip /storage/tyler.kent/${sample}.2.fq &
 wait
 gzip ~/Alignments/${sample}.bam
 
