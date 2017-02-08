@@ -1,3 +1,6 @@
+UPDATE: DO NOT USE THIS TO ALIGN--ALIGNMENTS HAVE UNSOLVED ISSUES. RUN ON BWA-MEM INSTEAD.
+
+
 The lab recently (Fall 2016) purchased a GPU server, [Gustave](http://www.genetics.org/content/152/2/477), in order to run massively parallel jobs.
 The main intention here was to speed up genome alignments and get them off of the other servers to free up CPU.
 Because this speed up is due to the use of the GPU, not more CPU, it has a few kinks that you have to get used to in order to run things efficiently.
