@@ -1,8 +1,8 @@
-##We share the server
+## We share the server
 The first thing to take note of before using any of the lab servers and to remember as you work is that **we share the servers**.
 This means that you have to be especially aware of things like how much storage you're using, how many threads/processes you ask for when running a job, and how easily your directories and code are to read and navigate.
 
-###List of servers available to the lab
+### List of servers available to the lab
 * capsicum: named after Stephen's favorite band, capsicum is one of the older servers we have
 	* /cap1 is 25Tb, /cap2 is 61Tb
 	* currently *very* full--equilibrium use around 97%
@@ -21,12 +21,12 @@ This means that you have to be especially aware of things like how much storage 
 	* server at McGill that we sometimes use
 	* uses port 26
 
-###Connecting to the servers
+### Connecting to the servers
 To connect to the servers, use the `ssh` command followed by the server address.
 For the U of T servers, this is `username@capsicum.eeb.utoronto.ca` for example, and for mustang this is `username@mustang.biol.mcgill.ca`
 See the [tips and tricks](https://github.com/SIWLab/Lab_Info/wiki/Server-tricks-to-make-your-life-easier) section to see how to connect to the servers without typing out the full address every time (every keystroke counts!).
 
-###Stay organized
+### Stay organized
 An unfortunate side effect of bioinformatics work is how easy it can be to create a ton of files in a very short time and not organize them.
 This is the bioinformatics equivalent to leaving dirty glassware, spills, and open containers on your lab bench--it is dangerous for you and for others in the lab.
 This is because others in the lab use the same data, scripts, and results you get (either now or in the future) and they need to be able to find and follow what you did.
@@ -55,7 +55,7 @@ chmod 444 file
 ```
 This is a safety protocol to prevent you from accidentally deleting or altering raw data (fastq/fasta sequences).
 
-###Monitoring your storage
+### Monitoring your storage
 Because files can quickly accumulate and it's easy to forget to compress data files after using them, it is important to monitor your storage use on the servers.
 For a quick check, you can use `du -h` or `ls -lah` to check how much space your directories and files are taking up.
 For example:
@@ -97,7 +97,7 @@ gzip file
 
 You can also view and parse gzipped files with z-modified versions of most UNIX commands: zless, zcat, zgrep, etc.
 
-###Be aware of your memory and CPU allocations
+### Be aware of your memory and CPU allocations
 When running jobs, you may sometimes be given the option to provide a memory allocation, which gives a program an amount of memory it is able to use.
 Be aware that each CPU on a server has a limited amount of memory, so if you go over this limit you'll either not get the memory you ask for, or you may be pushed onto multiple CPU.
 You may also be given the option to designate the number of threads/processes to use.
