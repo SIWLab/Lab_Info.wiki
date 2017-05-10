@@ -3,7 +3,7 @@ ____
 
 ### Computing
 
-- **Read the [Rule and Regulations](https://github.com/SIWLab/Lab_Info/wiki/Computational-Rules-and-Regulations) page**
+- **Read the [Rules and Regulations](https://github.com/SIWLab/Lab_Info/wiki/Computational-Rules-and-Regulations) page**
 - Using the servers: grandiflora, capsicum, ohta, and gustave info
 - Git resources: How to use git & GitHub
 - Code styleguides: Make sure your code is easy to read and understand
