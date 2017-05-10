@@ -100,6 +100,7 @@ You can also view and parse gzipped files with z-modified versions of most UNIX 
 ### Be aware of your memory and CPU allocations
 When running jobs, you may sometimes be given the option to provide a memory allocation, which gives a program an amount of memory it is able to use.
 Be aware that each CPU on a server has a limited amount of memory, so if you go over this limit you'll either not get the memory you ask for, or you may be pushed onto multiple CPU.
+A good rule of thumb is to **never use more than 80% of available CPU**, though you should rarely use this much.
 You may also be given the option to designate the number of threads/processes to use.
 This is for a program to work in parallel and saves a lot of time, but be aware that there is a limited number of CPUs on each server and other people have to run jobs as well.
 Long story short, be considerate in how many CPUs and how much memory you're hogging.
