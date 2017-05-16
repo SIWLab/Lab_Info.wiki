@@ -11,6 +11,7 @@ ____
 ### Lab Protocols
 
 - Wetlab protocols: Probably don't drink 90% ethanol
+- [DNA extraction](https://github.com/SIWLab/Lab_Info/wiki/DNA-Extraction-protocols)
 
 ### Facilities Information and Contacts
 
