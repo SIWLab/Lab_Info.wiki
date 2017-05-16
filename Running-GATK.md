@@ -275,7 +275,7 @@ java -Djava.io.tmpdir=~/tmp -jar $picard BuildBamIndex \
 java -Djava.io.tmpdir=~/tmp -jar $gatk -T HaplotypeCaller -R ${ref} -I ${prefix}/${sample}.sorted.split.dedup.bam -dontUseSoftClippedBases -stand_call_conf 20.0 -o ${prefix}/${sample}.g.vcf -ERC GVCF >${prefix}/${sample}_hapl.out 2>${prefix}/${sample}_hapl.err
 
 
-#done < $names
+done < $names
 
 #up until now running commands over a loop for each file, the next step joins all files into one.
 #CombineGVCFs
