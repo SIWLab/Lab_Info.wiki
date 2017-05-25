@@ -11,3 +11,8 @@ The pipeline is fairly simple: find the LTR-RTs, get the sequence of the LTR pai
 #### Obtaining the LTR-RTs
 
 Luckily there's a bit of software that does this for us, with high accuracy: [LTRharvest](http://www.zbh.uni-hamburg.de/fileadmin/gi/LTRharvest/ltrharvestman.pdf), which you'll need to have installed the [GenomeTools package](http://genometools.org/tools/gt_ltrharvest.html) to use.
+
+LTRharvest works in two steps. The first is to generate a series of lookup tables which it uses to run the meat of the program. You can run this with 
+```
+gt suffixerator -db <path-to-fasta> -indexname <name-of-species> -tis -suf -lcp -des -sds -dna
+```
