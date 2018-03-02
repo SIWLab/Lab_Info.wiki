@@ -103,10 +103,10 @@ make
 make install
 ```
 instead.
-You can then call this program from any directory if you add the `PATH` to your `.bash_profile`
+You can then call this program from any directory if you add the `PATH` to your `~/.bashrc`
 ```
 cd
-nano .bash_profile
+nano ~/.bashrc
 ```
 If you don't have one, make the file (it should be in your home directory, but remember it is a hidden file so you won't see it with `ls`). 
 Add the `PATH` to this file like this:
