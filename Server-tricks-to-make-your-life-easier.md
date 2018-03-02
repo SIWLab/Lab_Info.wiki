@@ -124,8 +124,6 @@ alias <EXECUTABLE>="<path-to-executable>"
 ```
 replacing `<EXECUTABLE>` with your desired alias name (I recommend using the name of the executable) and `<path-to-executable>` with the path to your executable. Remember to `source` after saving any changes. Now you can call this executable in any directory.
 
-_WARNING: I haven't been able to get my aliases to work when used within a bash script, so I'd suggest just using the path in your scripts._
-
 ### Installing python and python packages locally
 Sometimes it's better to have your own version of python if you're going to be using a specific version or using a lot of packages not already installed on the server. 
 The easiest way to do this is to use [Anaconda](https://www.continuum.io/why-anaconda). 
