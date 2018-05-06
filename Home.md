@@ -11,7 +11,8 @@ ____
 ### Lab Protocols
 
 - Wetlab protocols: Probably don't drink 90% ethanol
-- [DNA extraction](https://github.com/SIWLab/Lab_Info/wiki/DNA-Extraction-protocols)
+- [Qiagen kit Rumex DNA extraction](https://github.com/SIWLab/Lab_Info/wiki/DNA-Extraction-protocols)
+- [Sorbitol-CTAB Rumex DNA extraction](https://github.com/SIWLab/Lab_Info/wiki/Rumex-optimized-sorbitol-CTAB-DNA-extraction)
 
 ### Facilities Information and Contacts
 
