@@ -3,9 +3,11 @@
 
 ### June 7
 [Bock et al _Nature Eco Evo_](https://doi.org/10.1038/s41559-018-0553-z)
+**Evolution of invasiveness by genetic accomodation**
 
 ### May 31
 [Hartfield and Bataillon _bioRxiv_](https://doi.org/10.1101/318410)
+**Selective sweeps under dominance and self-fertilization**
 
 ### May 23
 [Said et al 2018 _PNAS_](https://doi.org/10.1073/pnas.1721275115)
