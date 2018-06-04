@@ -1,6 +1,12 @@
 # What we've been reading this summer
 ### Check \#roofreading on Slack to see where we're meeting, and ask Tyler for the link to the paper folder
 
+### June 7
+[Bock et al _Nature Eco Evo_](https://doi.org/10.1038/s41559-018-0553-z)
+
+### May 31
+[Hartfield and Bataillon _bioRxiv_](https://doi.org/10.1101/318410)
+
 ### May 23
 [Said et al 2018 _PNAS_](https://doi.org/10.1073/pnas.1721275115)
 **Linked genetic variation and not genome structure causes widespread differential expression associated with chromosomal inversions**
