@@ -1,6 +1,14 @@
 # What we've been reading this summer
 ### Check \#roofreading on Slack to see where we're meeting, and ask Tyler for the link to the paper folder
 
+### June 21
+[Flagel, Brandvain, and Schrider _bioRxiv_](https://doi.org/10.1101/336073)
+**The Unreasonable Effectiveness of Convolutional Neural Networks in Population Genetic Inference**
+
+### June 14
+[Brand et al _Current Bio_](https://doi.org/10.1016/j.cub.2018.02.056)
+**Molecular Evolution at a Meiosis Gene Mediates Species Differences in the Rate and Patterning of Recombination**
+
 ### June 7
 [Bock et al _Nature Eco Evo_](https://doi.org/10.1038/s41559-018-0553-z)
 **Evolution of invasiveness by genetic accomodation**
