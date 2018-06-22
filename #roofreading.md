@@ -1,6 +1,10 @@
 # What we've been reading this summer
 ### Check \#roofreading on Slack to see where we're meeting, and ask Tyler for the link to the paper folder
 
+### June 28
+[Stankowski et al _bioRxiv_](https://www.biorxiv.org/content/early/2018/06/11/342352)
+**The tempo of linked selection: emergence of a heterogeneous genomic landscape during a recent radiation of monkeyflowers**
+
 ### June 21
 [Flagel, Brandvain, and Schrider _bioRxiv_](https://doi.org/10.1101/336073)
 **The Unreasonable Effectiveness of Convolutional Neural Networks in Population Genetic Inference**
