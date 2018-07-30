@@ -9,7 +9,7 @@ This means that you have to be especially aware of things like how much storage 
 	* uses port 22
 * grandiflora
 	* /data is 24Tb and equilibrium is at 96% full
-	* uses port 24
+	* uses default port
 * ohta: __new CPU server__
 	* large, high-memory server purchased in 2016
 	* currently new, empty
