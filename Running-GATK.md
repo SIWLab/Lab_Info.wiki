@@ -1,5 +1,7 @@
 The lab generally uses GATK pipelines to call SNPs and filter VCFs. Below is an example pipeline compiled from Wright Lab graduate students with descriptions for each step and an example of hard filtration (filtering entire sites out of a VCF based on some criterion). These roughly follow the best practices from GATK. In all of the examples, I use bash variables in my filenames, which are explained at the end. GATK and Picard are java programs, which you run with `java -jar <path-to-gatk-or-picard>`, but in the steps I don't put the path to each---make sure you do. *Note*: This tutorial assumes you have paired-end Illumina sequence data. If you have something else, make sure to check every step for the appropriate options.
 
+**UPDATE:** the examples below are for GATK 3.7. Things have changed in GATK4, but it should be similar.
+
 ## Installing GATK and Picard
 There's multiple copies of each on the servers, but if you want or need to install your own, go to these links and/or ask someone.
 
@@ -63,54 +65,23 @@ java -jar picard MarkDuplicates \
 ```
 java -jar picard BuildBamIndex \
        INPUT=${prefix}/${sample}.sorted.split.dedup.bam
-```
-4. Technically you should recalibrate here
-I haven't been doing this because others weren't. The generalized commands are:
-```
-#creates a GATKReport file, Analyze patterns of covariation in the sequence dataset
-java -jar $gatk \
-    -T BaseRecalibrator \
-   -R ${ref} \
-    -I ${prefix}/${sample}.sorted.dedup.bam \
-    -L 20 \
-    -knownSites dbsnp.vcf \
-    -knownSites gold_indels.vcf \
-    -o recal_data.table
-#analyze covariation remaining after recalibration
-java -jar $gatk \
-    -T BaseRecalibrator \
-    -R reference.fa \
-    -I realigned_reads.bam \
-    -L 20 \
-    -knownSites dbsnp.vcf \
-    -knownSites gold_indels.vcf \
-    -BQSR recal_data.table \
-    -o post_recal_data.table
-# Generate before/after plots
-java -jar $gatk \
-    -T AnalyzeCovariates \
-    -R reference.fa \
-    -L 20 \
-    -before recal_data.table \
-    -after post_recal_data.table \
-    -plots recalibration_plots.pdf
-#Apply the recalibration to your sequence data
-java -jar $gatk \
-    -T PrintReads \
-    -R reference.fa \
-    -I realigned_reads.bam \
-    -L 20 \
-    -BQSR recal_data.table \
-    -o recal_reads.bam
-```
+
 If you do these steps, make sure you're updating your input and output paths along the way...
 
-5. Create GVCF
-This is the final 'pre-processing' step. This creates GATK's GVCF file, which is essentially a VCF with compressed information that only GATK can interpret.
+4. Create GVCF
+This is the final 'pre-processing' step. This creates GATK's GVCF file, which is essentially a VCF with information that only GATK can interpret.
 ```
 java  -jar gatk -T HaplotypeCaller -R ${ref} -I ${prefix}/${sample}.sorted.split.dedup.bam -dontUseSoftClippedBases -stand_call_conf 20.0 -o ${prefix}/${sample}.g.vcf -ERC GVCF >${prefix}/${sample}_hapl.out 2>${prefix}/${sample}_hapl.err
 ```
 The result will be in `${prefix}/${sample}.g.vcf`, but note that this isn't a usable vcf. You have to do the next steps to call the genotypes.
+
+**IMPORTANT:** if you want invariant sites as well, you have to use
+
+```
+-ERC BP_RESOLUTION
+```
+not the GVCF option. If you don't add this flag, your gvcf will be useless.
+
 
 ## Variant/genotype calling
 The following steps will combine all of your GVCFs into a single GVCF, then produce a usable VCF with all samples.
@@ -127,14 +98,14 @@ This is the step that will give you a combined, usable VCF. If you want only var
 ```
 java -jar gatk -T GenotypeGVCFs -R ${ref} --variant <path-to-combined-gvcf> -o <output>.vcf
 ```
-If you need invariant sites as well, run:
+If you need invariant sites as well, run this instead:
 ```
 java -jar gatk -T GenotypeGVCFs -R ${ref} --variant <path-to-combined-gvcf> --includeNonVariantSites -o <output>.vcf
 ```
 It might be smart to run both, just in case you want invariant sites in the future.
 
 ## Filtering
-Generally we hard-filter things, that is we drop entire sites if something is below our cutoffs. This is done in two steps.
+Generally we hard-filter things, that is we drop entire sites if something is below our cutoffs. This is done in two steps. Below is just an example, **do not use this as a guide for how to filter**.
 
 1. Filter your VCF
 GATK first flags things you want to filter. You do this using [JEXL expressions](https://software.broadinstitute.org/gatk/documentation/article.php?id=1255). For example, let's filter out sites with a genotype quality less than 30:
@@ -225,54 +196,13 @@ java -Djava.io.tmpdir=~/tmp -jar $picard MarkDuplicates \
 java -Djava.io.tmpdir=~/tmp -jar $picard BuildBamIndex \
        INPUT=${prefix}/${sample}.sorted.split.dedup.bam
 
-#I didn't recalibrate base quality scores but I think I probably should have ... (see link: https://software.broadinstitute.org/gatk/documentation/article?id=2801)
-#TK: I didn't do this either
-
-#generalized recalibration commands:
-
-#creates a GATKReport file, Analyze patterns of covariation in the sequence dataset
-#java -jar $gatk \
-#    -T BaseRecalibrator \
-#   -R ${ref} \
-#    -I ${prefix}/${sample}.sorted.dedup.bam \
-#    -L 20 \
-#    -knownSites dbsnp.vcf \
-#    -knownSites gold_indels.vcf \
-#    -o recal_data.table
-#analyze covariation remaining after recalibration
-#java -jar $gatk \
-#    -T BaseRecalibrator \
-#    -R reference.fa \
-#    -I realigned_reads.bam \
-#    -L 20 \
-#    -knownSites dbsnp.vcf \
-##    -knownSites gold_indels.vcf \
-#    -BQSR recal_data.table \
-#    -o post_recal_data.table
-# Generate before/after plots
-#java -jar $gatk \
-#    -T AnalyzeCovariates \
-#    -R reference.fa \
-#    -L 20 \
-#    -before recal_data.table \
-#    -after post_recal_data.table \
-#    -plots recalibration_plots.pdf
-#Apply the recalibration to your sequence data
-#java -jar $gatk \
-#    -T PrintReads \
-#    -R reference.fa \
-#    -I realigned_reads.bam \
-#    -L 20 \
-#    -BQSR recal_data.table \
-#    -o recal_reads.bam
-
 
 ###################
 #VARIANT DISCOVERY
 ###################
 
 #Run haplotype caller with GVCF function
-java -Djava.io.tmpdir=~/tmp -jar $gatk -T HaplotypeCaller -R ${ref} -I ${prefix}/${sample}.sorted.split.dedup.bam -dontUseSoftClippedBases -stand_call_conf 20.0 -o ${prefix}/${sample}.g.vcf -ERC GVCF >${prefix}/${sample}_hapl.out 2>${prefix}/${sample}_hapl.err
+java -Djava.io.tmpdir=~/tmp -jar $gatk -T HaplotypeCaller -R ${ref} -I ${prefix}/${sample}.sorted.split.dedup.bam -dontUseSoftClippedBases -stand_call_conf 20.0 -o ${prefix}/${sample}.g.vcf -ERC BP_RESOLUTION >${prefix}/${sample}_hapl.out 2>${prefix}/${sample}_hapl.err
 
 
 done < $names
