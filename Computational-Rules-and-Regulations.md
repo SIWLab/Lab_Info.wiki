@@ -19,4 +19,5 @@ Tips: https://github.com/SIWLab/Lab_Info/wiki/Server-tricks-to-make-your-life-ea
 ## 3. Ask questions if you have them!
 No one should work in isolation.
 Chances are, someone else has encountered the same problem as you, or can help.
-Always feel free to drop by someone's office, send an email or slack message, or use our time in Wright lab meetings to pick everyone's brains.
+Always feel free to drop by someone's office, send an email or slack message, or use our time in lab meetings to pick everyone's brains. Just remember to be respectful of other lab members' time; we try to be helpful and inclusive, but sometimes folks are too busy, so be sure to ask if someone has a minute to help first.
+***
