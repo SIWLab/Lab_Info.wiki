@@ -1,4 +1,4 @@
-# Content
+This wiki serves as the Wright Lab's introduction and reference for wet and dry lab protocols and tips.
 ____
 
 ### Computing
