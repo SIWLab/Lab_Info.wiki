@@ -21,5 +21,5 @@ ____
 - Lab
 - Department
 
-### [Where's Stephen?](https://calendar.google.com/calendar/embed?src=ucdavis.edu_hdi1vq47m2i7dubbrcr0sn58uo%40group.calendar.google.com&ctz=America/Toronto)
+### [Where's Stephen?](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
