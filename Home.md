@@ -21,5 +21,5 @@ ____
 - Lab
 - Department
 
-### [Where's Stephen?](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
+### [Where's Stephen? Calendar](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
