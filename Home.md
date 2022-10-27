@@ -17,9 +17,9 @@ ____
 ### Facilities Information and Contacts
 
 - ESC
-- Greenhouses
+- [Growth facilities](https://gf.eeb.utoronto.ca/)
 - Lab
-- Department
+- [EEB department](https://eeb.utoronto.ca/contact/)
 
 ### [Where's Stephen? Calendar](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
