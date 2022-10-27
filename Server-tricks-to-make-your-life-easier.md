@@ -41,6 +41,16 @@ tyler.kent@capsicum.eeb.utoronto.ca's password:
 ```
 
 _Note: On OSX, when you run `ssh host`, a window pops up asking to add your password to keychain, but if you enter it you'll either get an error message or it will just continue to pop up at every login. You can just press `return` when this window pops up and continue by entering your password on the command line. I haven't found a solution to this yet._
+### server alive interval to prevent broken pipes
+append this to your config if you're getting a lot of broken pipes (use nohup, screen, or tmux for actually running jobs though...)
+
+```
+Host capsicum
+        HostName capsicum.eeb.utoronto.ca
+        Port 22
+        User username
+        ServerAliveInterval 60
+```
 
 ### Using screen to avoid broken pipes
 If you've spent a significant amount of time on any of the servers, you know that you get broken pipes often.
