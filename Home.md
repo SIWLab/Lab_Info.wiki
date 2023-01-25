@@ -4,9 +4,9 @@ ____
 ### Computing
 
 - **Read the [Rules and Regulations](https://github.com/SIWLab/Lab_Info/wiki/Computational-Rules-and-Regulations) page**
-- Using the servers: grandiflora, capsicum, ohta, and gustave info
-- Git resources: How to use git & GitHub
-- Code styleguides: Make sure your code is easy to read and understand
+- Using the servers: grandiflora, capsicum, ohta, and gustave [info](https://github.com/SIWLab/Lab_Info/wiki/5:-Git-best-practices)
+- Git resources: [How to use git & GitHub](https://github.com/SIWLab/Lab_Info/wiki/5:-Git-best-practices)
+- Code styleguides: [Make sure your code is easy to read and understand](https://github.com/SIWLab/Lab_Info/wiki/4:-Code-styleguides)
 
 ### Lab Protocols
 
@@ -21,5 +21,6 @@ ____
 - Lab
 - [EEB department](https://eeb.utoronto.ca/contact/)
 
-### [Where's Stephen? Calendar](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
+### Lab calendar
+[Where's Stephen? Calendar](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
