@@ -10,7 +10,7 @@ A place to keep track of links pertaining to Lab Meeting organization
  * [Bioinformatics q&a](https://docs.google.com/document/d/1OiBXIxJebD-hgywzSeHE4YPkTgPULKB0Z9iydHnhdd8/edit?usp=sharing) 
  * [Popgen q&a](https://docs.google.com/document/d/1fw-EpyiczPF0llZRdSF6Dz-SBbwLaZZMoMUgW2mUEpk/edit#) 
 
-##Roofreading papers from Wright lab's past
+## Roofreading papers from Wright lab's past
 ### June 28
 [Stankowski et al _bioRxiv_](https://www.biorxiv.org/content/early/2018/06/11/342352)
 **The tempo of linked selection: emergence of a heterogeneous genomic landscape during a recent radiation of monkeyflowers**
