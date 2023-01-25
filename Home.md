@@ -16,6 +16,7 @@ ____
 **older tools - please consult more recent documentation before using**
 
 [Running barraCUDA](https://github.com/SIWLab/Lab_Info/wiki/Running-barraCUDA)- use bwa-mem2 instead
+
 [Running hapCUT](https://github.com/SIWLab/Lab_Info/wiki/Running-hapCUT) to obtain putative haplotype blocks
 
 ### Lab Protocols
