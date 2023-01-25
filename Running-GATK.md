@@ -65,7 +65,7 @@ java -jar picard MarkDuplicates \
 ```
 java -jar picard BuildBamIndex \
        INPUT=${prefix}/${sample}.sorted.split.dedup.bam
-
+```
 If you do these steps, make sure you're updating your input and output paths along the way...
 
 4. Create GVCF
