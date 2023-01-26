@@ -57,7 +57,7 @@ $ cp NS.1797.004.NEBNext_dual_i7_326---NEBNext_dual_i5_374.ScF2f5_Aligned.sorted
 ```
 If you have many files to rename with the same prefix it is possible to do this using a loop.
 
-## Step 4: preparing .bams for the next step
+## Step 4: preparing .bams for variant calling with freebayes
 Post-processing depends on next steps. 
 ### bam cleanup for freebayes variant calling
 **Sorting**
@@ -81,7 +81,7 @@ Many variant callers require each sample to have a unique read group name in the
 bams also need to be indexed for variant calling. The following command will create a .bai file for every .bam.
 `ls *.bam | parallel 'samtools index {}'`
 
-
+## Alternate Step: preparing .bams for variant calling with GATK
 ### bam cleanup for GATK variant calling using Picard tools
 These steps will be similar to [the gatk dna variant calling steps](https://github.com/SIWLab/Lab_Info/wiki/Running-GATK-version-3.7-variant-calling) with a few differences. [GATK best practices](https://gatk.broadinstitute.org/hc/en-us/articles/360035531192-RNAseq-short-variant-discovery-SNPs-Indels-) provide a rough guideline, but the MarkDuplicates step can be [ignored](https://dnatech.genomecenter.ucdavis.edu/faqs/should-i-remove-pcr-duplicates-from-my-rna-seq-data/)
 ```
