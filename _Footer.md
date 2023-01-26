@@ -1,1 +1,1 @@
-This wiki is currently being updated. Contributions by Tyler Kent, Zoe Humphries, Joanna Rifkin and Bianca Sacchi.
+This wiki is currently being updated. Contributions by Tyler Kent, Julia Kreiner, Zoe Humphries, Joanna Rifkin and Bianca Sacchi.
