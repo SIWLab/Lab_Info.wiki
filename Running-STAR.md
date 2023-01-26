@@ -60,7 +60,7 @@ If you have many files to rename with the same prefix it is possible to do this 
 ## Step 4: preparing .bams for the next step
 Post-processing depends on next steps. 
 ### bam cleanup for freebayes variant calling
-*** Sorting ***
+**Sorting**
 
 If the bam is not sorted this can be done using samtools, e.g.
 `samtools sort file.bam -o file_sorted.bam`
@@ -71,11 +71,12 @@ ls *.bam | parallel 'samtools sort {} > {.}_sorted.bam'
 # runs 8 jobs at a time
 ls *.bam | parallel -j 8 'samtools sort {} > {.}_sorted.bam'
 ```
-*** adding readgroups ***
+**Adding readgroups**
 
 Many variant callers require each sample to have a unique read group name in the .bam header. Picard tools can be used (see gatk section below), however this can be slow and [bamaddrg](https://github.com/ekg/bamaddrg) is quick and easy. 
 `ls *.bam | parallel 'bamaddrg -b {} > {.}_rg.bam'`
-*** indexing bams***
+
+**indexing bams**
 
 bams also need to be indexed for variant calling. The following command will create a .bai file for every .bam.
 `ls *.bam | parallel 'samtools index {}'`
