@@ -59,6 +59,19 @@ If you have many files to rename with the same prefix it is possible to do this 
 
 ## Step 4: preparing .bams for the next step
 Post-processing depends on next steps. 
+### bam cleanup for freebayes variant calling
+* 1. Sorting *
+If the bam is not sorted this can be done using samtools, e.g.
+`samtools sort file.bam -o file_sorted.bam`
+Many files can be sorted in parallel, and a number of jobs and threads can be specified: 
+```
+# one thread per bam file
+ls *.bam | parallel 'samtools sort {} > {.}_sorted.bam'
+# runs 8 jobs at a time
+ls *.bam | parallel -j 8 'samtools sort {} > {.}_sorted.bam'
+```
+
+
 ### bam cleanup for GATK variant calling using Picard tools
 These steps will be similar to [the gatk dna variant calling steps](https://github.com/SIWLab/Lab_Info/wiki/Running-GATK-version-3.7-variant-calling) with a few differences. [GATK best practices](https://gatk.broadinstitute.org/hc/en-us/articles/360035531192-RNAseq-short-variant-discovery-SNPs-Indels-) provide a rough guideline, but the MarkDuplicates step can be [ignored](https://dnatech.genomecenter.ucdavis.edu/faqs/should-i-remove-pcr-duplicates-from-my-rna-seq-data/)
 ```
