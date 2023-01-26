@@ -7,6 +7,7 @@ ____
 - Using the servers: grandiflora, capsicum, ohta, and gustave [info](https://github.com/SIWLab/Lab_Info/wiki/2:-Using-the-servers)
 - Git resources: [How to use git & GitHub](https://github.com/SIWLab/Lab_Info/wiki/5:-Git-best-practices)
 - Code styleguides: [Make sure your code is easy to read and understand](https://github.com/SIWLab/Lab_Info/wiki/4:-Code-styleguides)
+- Using vim and other text [editors](https://github.com/SIWLab/Lab_Info/wiki/4:-Text-editors,-scripts,-IDEs)
 
 ### Bioinformatic tools and pipelines
 - [Aligning RNA seq data with STAR](https://github.com/SIWLab/Lab_Info/wiki/Running-STAR)
