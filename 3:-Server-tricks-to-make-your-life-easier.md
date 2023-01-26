@@ -51,6 +51,9 @@ Host capsicum
         User username
         ServerAliveInterval 60
 ```
+### Using tmux to avoid broken pipes
+Tmux is a terminal multiplexer - basically it lets you open a terminal window, detach it, and keep your job running in the background so you can log off the server and close your laptop. Screen is similar and also good (see below). 
+Here is a guide to getting [started with tmux](https://www.redhat.com/sysadmin/introduction-tmux-linux) (which is already installed).
 
 ### Using screen to avoid broken pipes
 If you've spent a significant amount of time on any of the servers, you know that you get broken pipes often.
