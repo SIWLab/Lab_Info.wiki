@@ -60,16 +60,22 @@ If you have many files to rename with the same prefix it is possible to do this 
 ## Step 4: preparing .bams for the next step
 Post-processing depends on next steps. 
 ### bam cleanup for freebayes variant calling
-*** 1. Sorting ***
+*** Sorting ***
 If the bam is not sorted this can be done using samtools, e.g.
 `samtools sort file.bam -o file_sorted.bam`
 Many files can be sorted in parallel, and a number of jobs and threads can be specified: 
 ```
-# one thread per bam file
+# one thread per .bam file in the current directory
 ls *.bam | parallel 'samtools sort {} > {.}_sorted.bam'
 # runs 8 jobs at a time
 ls *.bam | parallel -j 8 'samtools sort {} > {.}_sorted.bam'
 ```
+*** adding readgroups ***
+Many variant callers require each sample to have a unique read group name in the .bam header. Picard tools can be used (see gatk section below), however this can be slow and [bamaddrg](https://github.com/ekg/bamaddrg) is quick and easy. 
+`ls *.bam | parallel 'bamaddrg -b {} > {.}_rg.bam'`
+*** indexing bams***
+bams also need to be indexed for variant calling. The following command will create a .bai file for every .bam.
+`ls *.bam | parallel 'samtools index {}'`
 
 
 ### bam cleanup for GATK variant calling using Picard tools
@@ -93,9 +99,9 @@ java -Djava.io.tmpdir=~/tmp -jar picard.jar AddOrReplaceReadGroups \
 java -jar picard.jar BuildBamIndex \
       I=input.bam
 ### SplitNCigar reads - very important for splitting reads that span splice sites when variant calling using gatk
-  gatk SplitNCigarReads \
-      -R Homo_sapiens_assembly38.fasta \
-      -I input.bam \
-      -O output.bam
+gatk SplitNCigarReads \
+    -R Homo_sapiens_assembly38.fasta \
+    -I input.bam \
+    -O output.bam
 ```  
 
