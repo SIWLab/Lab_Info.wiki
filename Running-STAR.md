@@ -47,5 +47,42 @@ The output indicates that the file is coordinate sorted. An unsorted .bam will d
 
 To view the sequence information only, use `samtools view -h yourfile.bam`. To avoid clogging your screen with the lengthy output, pipe to `less` e.g. `samtools view -h yourfile.bam | less`.
 
+If your bamfiles have long names this is not a bad time to rename them using `mv` or `cp`, e.g.
+```
+$ mv NS.1797.004.NEBNext_dual_i7_326---NEBNext_dual_i5_374.ScF2f5_Aligned.sortedByCoord.out.bam ScF2f5_Aligned.sortedByCoord.out.bam 
+```
+mv can also be used to move files to a different directory. Be careful when using this command because it does not back up the original file. Also be careful to never overwrite an existing file name. A safer way is to copy using cp. The version with the old name can be deleted later on. 
+```
+$ cp NS.1797.004.NEBNext_dual_i7_326---NEBNext_dual_i5_374.ScF2f5_Aligned.sortedByCoord.out.bam ScF2f5_Aligned.sortedByCoord.out.bam 
+```
+If you have many files to rename with the same prefix it is possible to do this using a loop.
 
+## Step 4: preparing .bams for the next step
+Post-processing depends on next steps. 
+### bam cleanup for GATK variant calling using Picard tools
+These steps will be similar to [the gatk dna variant calling steps](https://github.com/SIWLab/Lab_Info/wiki/Running-GATK-version-3.7-variant-calling) with a few differences. [GATK best practices](https://gatk.broadinstitute.org/hc/en-us/articles/360035531192-RNAseq-short-variant-discovery-SNPs-Indels-) provide a rough guideline, but the MarkDuplicates step can be [ignored](https://dnatech.genomecenter.ucdavis.edu/faqs/should-i-remove-pcr-duplicates-from-my-rna-seq-data/)
+```
+### picard tools 
+### gatk version 4
+### add read groups
+
+java -Djava.io.tmpdir=~/tmp -jar picard.jar AddOrReplaceReadGroups \
+       INPUT=${prefix}/${sample}.sorted.bam \
+       OUTPUT=${prefix}/${sample}.sorted.rg.bam \
+       RGID=${sample} \
+       RGLB=lib1 \
+       RGPL=Illumina \
+       RGPU=unit1 \
+       RGSM=${sample} \
+       >> ~/RG.out 2>> ~/RG.err
+
+### Index # this creates a .bai index file
+java -jar picard.jar BuildBamIndex \
+      I=input.bam
+### SplitNCigar reads - very important for splitting reads that span splice sites when variant calling using gatk
+  gatk SplitNCigarReads \
+      -R Homo_sapiens_assembly38.fasta \
+      -I input.bam \
+      -O output.bam
+```  
 
