@@ -38,11 +38,14 @@ STAR --genomeDir ${genome} \
 
 It is often very useful to know what your bam looks like and what each piece of information means. Since they are binary files they cannot simply be viewed using `less` or `cat`. A very easy way to do this is with [samtools](http://www.htslib.org/doc/samtools.html)
 
-`samtools view -H yourfile.bam` displays the .bam header. The header contains useful information such as the commands used to create the file, and whether it is sorted or not. To quickly determine whether the bam is sorted:
+`samtools view -H yourfile.bam` displays the .bam header. The header contains useful information such as the commands used to create the file, and whether it is sorted or not. The following command will quickly reveal whether the bam is sorted:
 ```
 $ samtools view -H AnalysisReady_10.TM4_.bam |grep "@HD"
 @HD	VN:1.6	SO:coordinate
 ```
+The output indicates that the file is coordinate sorted. An unsorted .bam will display nothing here or `unsorted`.
+
+To view the sequence information only, use `samtools view -h yourfile.bam`. To avoid clogging your screen with the lengthy output, pipe to `less` e.g. `samtools view -h yourfile.bam | less`.
 
 
 
