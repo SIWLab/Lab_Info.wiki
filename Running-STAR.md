@@ -60,7 +60,7 @@ If you have many files to rename with the same prefix it is possible to do this 
 ## Step 4: preparing .bams for the next step
 Post-processing depends on next steps. 
 ### bam cleanup for freebayes variant calling
-* 1. Sorting *
+*** 1. Sorting ***
 If the bam is not sorted this can be done using samtools, e.g.
 `samtools sort file.bam -o file_sorted.bam`
 Many files can be sorted in parallel, and a number of jobs and threads can be specified: 
