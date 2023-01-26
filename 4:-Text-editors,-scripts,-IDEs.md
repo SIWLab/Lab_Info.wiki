@@ -24,7 +24,7 @@ Use the "i" key to enter "insert" mode. You can now begin typing. Use the "esc" 
 $
 # delete a line
 dd
-
+```
 **Other options**
 [Nano](https://www.nano-editor.org/docs.php) is another popular text editor. Some folks use emacs (Zoë is the lab expert). 
 
