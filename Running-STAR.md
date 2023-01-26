@@ -21,7 +21,7 @@ STAR --runThreadN 4 --runMode genomeGenerate \
 STAR only needs a fasta file for this step, however if you have a genome annotation in gtf format you can include it by adding `--sjdbGTFfile /path/to/gtf/file`. This is optional but can improve how splice junctions are handled. In current versions of STAR the gtf can be added later on in the mapping step instead.  
 
 ## Step 2: mapping reads to the reference genome
-This step takes fastq files as input and outputs a .bam file. You can specify output as .sam but that takes up a lot of space and there's not much reason to do that. The example below each sample has a _R1.fastq.gaz file and a _R2.fastq.gz file,the reads in R1 are pairs of the reads in R2. Double check whether you have paired- or single-end data before starting.
+This step takes fastq files as input and outputs a .bam file. The example below each sample has a _R1.fastq.gz file and a _R2.fastq.gz file,the reads in R1 are pairs of the reads in R2. Double check whether you have paired- or single-end data before starting. The default output is .sam but that takes up a lot of space and there's not much reason to do that. If you will be doing anything downstream that requires a sorted bam you can do this now using --outSamtype BAM SortedByCoordinate. Generally variant callers (e.g. bcftools, gatk, freebayes) require a sorted bam file. Counting reads for differential expression analyses using featureCounts or HTseq is faster with an unsorted .bam. Sorting can also be done later using samtools or Picard. More on this later.
 ```
 STAR --genomeDir ${genome} \
 --readFilesIn /ohta1/felix.beaudry/rawSequence/RNAseq/josh/pop/$i\R1_clean.fastq.gz \
@@ -32,6 +32,16 @@ STAR --genomeDir ${genome} \
 --outFileNamePrefix ../data/star_hap1/${i}_hap1 \
 --outSAMtype BAM SortedByCoordinate \
 --runThreadN 16
+```
+
+## Step 3: getting to know your bam files
+
+It is often very useful to know what your bam looks like and what each piece of information means. Since they are binary files they cannot simply be viewed using `less` or `cat`. A very easy way to do this is with [samtools](http://www.htslib.org/doc/samtools.html)
+
+`samtools view -H yourfile.bam` displays the .bam header. The header contains useful information such as the commands used to create the file, and whether it is sorted or not. To quickly determine whether the bam is sorted:
+```
+$ samtools view -H AnalysisReady_10.TM4_.bam |grep "@HD"
+@HD	VN:1.6	SO:coordinate
 ```
 
 
