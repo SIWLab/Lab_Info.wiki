@@ -8,6 +8,9 @@ ____
 - Git resources: [How to use git & GitHub](https://github.com/SIWLab/Lab_Info/wiki/5:-Git-best-practices)
 - Code styleguides: [Make sure your code is easy to read and understand](https://github.com/SIWLab/Lab_Info/wiki/4:-Code-styleguides)
 - Using vim and other text [editors](https://github.com/SIWLab/Lab_Info/wiki/4:-Text-editors,-scripts,-IDEs)
+
+**outside resources**
+
 - [File formats in bioinfo](https://rnnh.github.io/bioinfo-notebook/docs/file_formats.html)
 - [Basic linux commands](https://hackr.io/blog/basic-linux-commands)
 - [linux top command output explained](https://www.howtogeek.com/668986/how-to-use-the-linux-top-command-and-understand-its-output/)
