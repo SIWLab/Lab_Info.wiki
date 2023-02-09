@@ -17,6 +17,7 @@ ____
 
 ### Bioinformatic tools and pipelines 🔧 
 - [Aligning RNA seq data with STAR](https://github.com/SIWLab/Lab_Info/wiki/Running-STAR)
+- [Variant calling with freebayes](https://github.com/SIWLab/Lab_Info/wiki/Running-freebayes-variant-calling) 
 - [Samtools, Picard, and GATK variant calling pipeline](https://github.com/SIWLab/Lab_Info/wiki/Running-GATK-version-3.7-variant-calling)
 - [Aging LTR insertions](https://github.com/SIWLab/Lab_Info/wiki/Ageing-LTR-insertions)
 
