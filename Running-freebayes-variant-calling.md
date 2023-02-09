@@ -35,19 +35,18 @@ export TMPDIR=/ohta2/bianca.sacchi/tmp/
 regionsfile=../data/variants_hap1/regions.txt
 ncpus=10
 reference=../data/genome_hap1/NChap1_split.fa
-bamlist=bamlist1tx
-#outvcf=../data/variants_hap1/poptranscripts_hap1_xyy.vcf
+bamlist=bamlist1tx # contains list of bams (with paths)
+
 
 cat "$regionsfile" | parallel -j "$ncpus" "freebayes -f $reference \
         --use-best-n-alleles 4 \
         --genotype-qualities \
         --bam-list $bamlist \
         --region {} \
-        --vcf ../data/variants_hap1/tmp_tx/{.}.vcf"
+        --vcf ../data/variants_hap1/tmp_tx/{.}.vcf" #tmp vcfs go here
 ```
 Once this has finished running you will end up with a temporary directory full of bams for every region.
-
-#wait
-
-#cat ../data/variants_hap1/tmp/*.vcf | vcffirstheader| vcfstreamsort -w 1000 | vcfuniq > $outvcf
+```
+# concatenate temp vcfs in the tmp folder specified 
+cat tmp/*.vcf | vcffirstheader| vcfstreamsort -w 1000 | vcfuniq > output.vcf
 ```
