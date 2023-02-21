@@ -20,4 +20,8 @@ Tips: https://github.com/SIWLab/Lab_Info/wiki/Server-tricks-to-make-your-life-ea
 No one should work in isolation.
 Chances are, someone else has encountered the same problem as you, or can help.
 Always feel free to drop by someone's office, send an email or slack message, or use our time in lab meetings to pick everyone's brains. Just remember to be respectful of other lab members' time; we try to be helpful and inclusive, but sometimes folks are too busy, so be sure to ask if someone has a minute to help first.
+
+## 4. Back up your data!
+This also applies to lab-owned desktop computers. When you leave the lab and no longer need the computer make sure to backup and clear off the contents of your account, especially personal information. It is super helpful to create a new password and put it on a sticky note next to the machine, or reset the computer if you are able. Whoever inherits the machine will thank you!
+
 ***
