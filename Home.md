@@ -1,6 +1,6 @@
 This wiki serves as the Wright Lab's introduction and reference for wet and dry lab protocols and tips. View the links below and check the sidebar for useful info.
 ____
-
+### Lab guide
 ### Computing 🖥️ 
 
 - **Read the [Rules and Regulations](https://github.com/SIWLab/Lab_Info/wiki/1:-Computational-Rules-and-Regulations) page**
