@@ -12,14 +12,11 @@ This means that you have to be especially aware of things like how much storage 
 	* uses default port
 * ohta: __new CPU server__
 	* large, high-memory server purchased in 2016
-	* currently new, empty
 	* uses default port
 * gustave: __new GPU server__
 	* highly-parallel server intended to be reserved for mostly alignments
 	* uses default port
-* mustang
-	* server at McGill that we sometimes use
-	* uses port 26
+
 
 ### Connecting to the servers
 To connect to the servers, use the `ssh` command followed by the server address.
