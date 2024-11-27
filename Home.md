@@ -39,7 +39,8 @@ ____
 - [Growth facilities](https://gf.eeb.utoronto.ca/)
 - Lab
 - [EEB department](https://eeb.utoronto.ca/contact/)
+- [IT] (https://wp.biota.utoronto.ca/)
 
 ### Lab calendar 📆 
-[Where's Stephen? Calendar](https://calendar.google.com/calendar/u/1?cid=dWNkYXZpcy5lZHVfaGRpMXZxNDdtMmk3ZHViYnJjcjBzbjU4dW9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
+Wright lab calendar on outlook, ask Stephen to be included. 
 
