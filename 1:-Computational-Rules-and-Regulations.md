@@ -15,7 +15,7 @@ It covers the major points for what we want to get out of our code.
 ## 2. Refer to guidelines and tips for the servers
 [Guidelines](https://github.com/SIWLab/Lab_Info/wiki/2:-Using-the-servers)
 
-[Tips & tricks] (https://github.com/SIWLab/Lab_Info/wiki/3:-Server-tricks-to-make-your-life-easier)
+[Tips & tricks](https://github.com/SIWLab/Lab_Info/wiki/3:-Server-tricks-to-make-your-life-easier)
 
 ## 3. Ask questions if you have them!
 No one should work in isolation.
