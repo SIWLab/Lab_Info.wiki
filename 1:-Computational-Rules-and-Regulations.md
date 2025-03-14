@@ -13,8 +13,8 @@ Read this [short paper](http://journals.plos.org/plosbiology/article/file?id=10.
 It covers the major points for what we want to get out of our code.
 
 ## 2. Refer to guidelines and tips for the servers
-Guidelines: https://github.com/SIWLab/Lab_Info/wiki/Using-the-servers
-Tips: https://github.com/SIWLab/Lab_Info/wiki/Server-tricks-to-make-your-life-easier
+Guidelines: https://github.com/SIWLab/Lab_Info/wiki/2:-Using-the-servers
+Tips: https://github.com/SIWLab/Lab_Info/wiki/3:-Server-tricks-to-make-your-life-easier
 
 ## 3. Ask questions if you have them!
 No one should work in isolation.
